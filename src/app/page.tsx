@@ -264,9 +264,37 @@ export default function HomePage() {
             <PricingGrid compactMobile />
           </div>
         </Container>
-      </section>
+       </section>
 
-      {/* 6. How It Works Section */}
+       {/* Pricing Facts */}
+       <section className="bg-surface-muted/50 py-10 sm:py-14">
+         <Container>
+           <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm text-ink-muted">
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Most clients pay $150–$700 per month</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Catch-up projects typically $200–$800 total</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>50% deposit may be required for catch-up</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Monthly in advance by ACH or card</span>
+             </div>
+             <div className="flex items-start gap-2 lg:col-span-4">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>No long-term contracts — cancel with 30 days written notice</span>
+             </div>
+           </dl>
+         </Container>
+       </section>
+
+       {/* 6. How It Works Section */}
       <section className="border-t border-border-subtle/70 py-16 sm:py-20">
         <Container>
           <FadeUp>

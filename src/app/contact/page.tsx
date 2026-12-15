@@ -96,6 +96,15 @@ export default async function ContactPage({
 
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-wider text-white/75">
+                    Hours
+                  </dt>
+                  <dd className="mt-0.5 font-medium text-white">
+                    Monday–Friday, 9&nbsp;am–5&nbsp;pm ET
+                  </dd>
+                </div>
+
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-wider text-white/75">
                     LinkedIn
                   </dt>
                   <dd className="mt-0.5">

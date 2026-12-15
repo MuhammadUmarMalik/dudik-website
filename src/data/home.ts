@@ -145,7 +145,7 @@ export const homeFaqData = {
       id: "long-term-contract",
       question: "Is there a long term contract?",
       answer:
-        "No. You can start with a free quote and there is no long contract.",
+        "No. You can start with a free quote and there is no long contract. Cancel with 30 days written notice.",
     },
     {
       id: "final-price",

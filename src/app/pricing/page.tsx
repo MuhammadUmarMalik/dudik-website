@@ -38,11 +38,34 @@ export default function PricingPage() {
         </Container>
       </section>
 
-      <section className="pb-14 sm:pb-18">
-        <Container>
-          <PricingGrid />
-        </Container>
-      </section>
+       <section className="pb-14 sm:pb-18">
+         <Container>
+           <PricingGrid />
+
+           <dl className="mt-8 grid grid-cols-1 gap-3 rounded-2xl border border-border-subtle bg-surface-muted/50 p-6 text-sm text-ink-muted sm:grid-cols-2 sm:p-7">
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Most clients pay $150–$700 per month</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Catch-up projects typically $200–$800 total</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>50% deposit may be required for catch-up</span>
+             </div>
+             <div className="flex items-start gap-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>Monthly in advance by ACH or card</span>
+             </div>
+             <div className="flex items-start gap-2 sm:col-span-2">
+               <span className="shrink-0 text-teal-700">•</span>
+               <span>No long-term contracts — cancel with 30 days written notice</span>
+             </div>
+           </dl>
+         </Container>
+       </section>
 
       <section className="border-t border-border-subtle/70 bg-white py-14 sm:py-18">
         <Container>

@@ -38,9 +38,9 @@ export const pricingTiers: PricingTier[] = [
     billingNote: "/month, starting at",
     features: [
       "Up to 50 transactions",
-      "Up to 2 accounts",
+      "Up to 2 bank or credit card accounts",
       "Monthly reconciliation",
-      "Profit and loss and balance sheet",
+      "Profit and loss plus balance sheet",
       "Email support",
     ],
     mobileSummary: "Up to 50 transactions, up to 2 accounts",
@@ -56,7 +56,8 @@ export const pricingTiers: PricingTier[] = [
     features: [
       "Up to 150 transactions",
       "Up to 4 accounts",
-      "Cash flow summary",
+      "Reconciliation",
+      "Profit and loss, balance sheet and cash flow summary",
       "Monthly review call",
       "Priority email support",
     ],
@@ -72,8 +73,10 @@ export const pricingTiers: PricingTier[] = [
     features: [
       "Up to 300 transactions",
       "Up to 6 accounts",
+      "Reconciliation",
       "Full monthly reports",
-      "Payroll for up to 5 staff",
+      "Monthly review call",
+      "Payroll support for up to 5 employees",
       "Priority support",
     ],
     mobileSummary: "Up to 300 transactions, up to 6 accounts, payroll support",
@@ -97,7 +100,7 @@ export const addOnServices = {
     {
       id: "addon-qbo",
       name: "QuickBooks Setup and Training",
-      price: "$75 per hour",
+      price: "$75 per hour, most setups take 2 to 4 hours",
     },
     {
       id: "addon-accounts",
@@ -138,7 +141,7 @@ export const pricingFaqData = {
       id: "how-to-cancel",
       question: "How do I cancel?",
       answer:
-        "There is no long-term contract. Simply reach out to Kim by email before your next billing period to adjust or end your service.",
+        "There is no long-term contract. Cancel with 30 days written notice by email to Kim before your next billing period.",
     },
   ] satisfies FaqItem[],
 } as const;

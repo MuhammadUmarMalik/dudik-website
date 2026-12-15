@@ -85,21 +85,8 @@ export const servicesList: ServiceItem[] = [
     audience: "For owners starting or switching to QuickBooks.",
     homeDescription: "Setup, chart of accounts and training for you or your team.",
     fullDescription: "Setup, chart of accounts and training for you or your team.",
-    homePrice: "$75 / hour",
-    fullPrice: "$75 per hour",
-    showOnHome: true,
-  },
-  {
-    id: "financial-reporting",
-    slug: "financial-reporting",
-    icon: "file-spreadsheet",
-    title: "Financial Reporting & Analysis",
-    audience: "For owners who need clear insights from their numbers.",
-    homeDescription: "Custom reports, KPI dashboards and cash flow forecasting.",
-    fullDescription:
-      "Monthly KPI dashboards, cash flow forecasting, budget vs actuals, and CFO-level insights.",
-    homePrice: "From $100 / month",
-    fullPrice: "From $100 per month",
+    homePrice: "$75 / hour, most setups take 2 to 4 hours",
+    fullPrice: "$75 per hour, most setups take 2 to 4 hours",
     showOnHome: true,
   },
 ];

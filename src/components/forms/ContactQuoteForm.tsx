@@ -196,7 +196,7 @@ export function ContactQuoteForm({
           htmlFor="contact-name"
           className="mb-1.5 block text-sm font-semibold text-navy-900"
         >
-          Name
+          Name <span className="text-berry-600" aria-hidden="true">*</span> <span className="text-xs font-normal text-ink-muted">(required)</span>
         </label>
         <Input
           id="contact-name"
@@ -223,7 +223,7 @@ export function ContactQuoteForm({
           htmlFor="contact-email"
           className="mb-1.5 block text-sm font-semibold text-navy-900"
         >
-          Email
+          Email <span className="text-berry-600" aria-hidden="true">*</span> <span className="text-xs font-normal text-ink-muted">(required)</span>
         </label>
         <Input
           id="contact-email"
@@ -250,7 +250,7 @@ export function ContactQuoteForm({
           htmlFor="contact-phone"
           className="mb-1.5 block text-sm font-semibold text-navy-900"
         >
-          Phone
+          Phone <span className="text-xs font-normal text-ink-muted">(optional)</span>
         </label>
         <Input
           id="contact-phone"
@@ -277,7 +277,7 @@ export function ContactQuoteForm({
           htmlFor="contact-message"
           className="mb-1.5 block text-sm font-semibold text-navy-900"
         >
-          Message
+          Message <span className="text-berry-600" aria-hidden="true">*</span> <span className="text-xs font-normal text-ink-muted">(required)</span>
         </label>
         <Textarea
           id="contact-message"
