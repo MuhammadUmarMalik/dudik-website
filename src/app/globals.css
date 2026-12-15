@@ -51,6 +51,156 @@
   }
 }
 
+/* CSS-based animations to replace Framer Motion */
+@layer utilities {
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes accordionDown {
+    from { height: 0; opacity: 0; }
+    to { height: auto; opacity: 1; }
+  }
+
+  @keyframes accordionUp {
+    from { height: auto; opacity: 1; }
+    to { height: 0; opacity: 0; }
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    opacity: 0;
+  }
+
+  .animate-accordion-down {
+    animation: accordionDown 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .animate-accordion-up {
+    animation: accordionUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-up,
+    .animate-fade-in,
+    .animate-slide-up,
+    .animate-scale-in,
+    .animate-accordion-down,
+    .animate-accordion-up {
+      animation: none;
+      opacity: 1;
+    }
+  }
+
+  /* Stagger delays */
+  .stagger-1 { animation-delay: 0.12s; }
+  .stagger-2 { animation-delay: 0.24s; }
+  .stagger-3 { animation-delay: 0.36s; }
+  .stagger-4 { animation-delay: 0.48s; }
+  .stagger-5 { animation-delay: 0.6s; }
+  .stagger-6 { animation-delay: 0.72s; }
+  .stagger-7 { animation-delay: 0.84s; }
+  .stagger-8 { animation-delay: 0.96s; }
+
+  /* Hover lift effect */
+  .hover-lift {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  .hover-lift-lg:hover {
+    transform: translateY(-6px);
+  }
+  .hover-lift-sm:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hover-lift:hover,
+    .hover-lift-lg:hover,
+    .hover-lift-sm:hover {
+      transform: none;
+    }
+  }
+
+  /* Scroll progress bar - CSS only using scroll-driven animations */
+  .scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2.5px;
+    z-index: 50;
+    background: linear-gradient(90deg, #9e1357, #005776, #0a2644);
+    transform-origin: left;
+    animation: scrollProgress auto linear;
+    animation-timeline: scroll();
+    pointer-events: none;
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    .scroll-progress-bar {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-progress-bar {
+      display: none;
+    }
+  }
+}
+
 .cta-gradient-banner {
   background: linear-gradient(125deg, #07203a 0%, #0a3451 48%, #005c7a 100%);
 }

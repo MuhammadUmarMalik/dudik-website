@@ -1,29 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { m, useReducedMotion, type Variants } from "framer-motion";
-import { MOTION_DURATIONS, MOTION_EASE, VIEWPORT_ONCE } from "@/lib/motion";
-
-const containerVariants: Variants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: MOTION_DURATIONS.stagger,
-    },
-  },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: MOTION_EASE,
-    },
-  },
-};
+import { useReducedMotion } from "@/components/motion/MotionProvider";
 
 export function StaggerGroup({
   children,
@@ -39,24 +17,20 @@ export function StaggerGroup({
   }
 
   return (
-    <m.div
-      className={className}
-      variants={containerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={VIEWPORT_ONCE}
-    >
+    <div className={className}>
       {children}
-    </m.div>
+    </div>
   );
 }
 
 export function StaggerItem({
   children,
   className,
+  index = 0,
 }: {
   children: ReactNode;
   className?: string;
+  index?: number;
 }) {
   const prefersReduced = useReducedMotion();
 
@@ -64,9 +38,11 @@ export function StaggerItem({
     return <div className={className}>{children}</div>;
   }
 
+  const staggerClass = `stagger-${Math.min(index + 1, 8)}`;
+
   return (
-    <m.div className={className} variants={itemVariants}>
+    <div className={`${className} animate-fade-up ${staggerClass}`}>
       {children}
-    </m.div>
+    </div>
   );
 }

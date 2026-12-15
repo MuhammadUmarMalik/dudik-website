@@ -1,8 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { m, useReducedMotion } from "framer-motion";
-import { MOTION_EASE, VIEWPORT_ONCE } from "@/lib/motion";
+import { useReducedMotion } from "@/components/motion/MotionProvider";
 
 interface FadeUpProps {
   children: ReactNode;
@@ -23,19 +22,15 @@ export function FadeUp({
     return <div className={className}>{children}</div>;
   }
 
+  const delayMs = Math.round(delay * 1000);
+  const staggerClass = delay > 0 ? ` stagger-${Math.min(Math.round(delay / 0.12) + 1, 8)}` : "";
+
   return (
-    <m.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={VIEWPORT_ONCE}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: MOTION_EASE,
-      }}
+    <div
+      className={`${className} animate-fade-up${staggerClass}`}
+      style={{ animationDelay: `${delayMs}ms` }}
     >
       {children}
-    </m.div>
+    </div>
   );
 }

@@ -22,10 +22,12 @@ export function PortraitPlaceholder({
       <Image
         src="/kim.webp"
         alt={caption}
-        width={720}
-        height={820}
+        fill
         priority={priority}
-        className="h-full w-full object-cover"
+        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 360px"
+        className="object-cover"
+        placeholder="blur"
+        blurDataURL="data:image/webp;base64,UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA"
       />
     </div>
   );

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
@@ -10,19 +9,11 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
 import { BrandLogo } from "@/components/layout/BrandLogo";
-
-const MobileNavDrawer = dynamic(
-  () =>
-    import("@/components/layout/MobileNavDrawer").then(
-      (mod) => mod.MobileNavDrawer
-    ),
-  { ssr: false }
-);
+import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [hasOpenedDrawer, setHasOpenedDrawer] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -38,11 +29,6 @@ export function SiteHeader() {
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
     return pathname === href || pathname.startsWith(`${href}/`);
-  };
-
-  const handleOpenMobileMenu = () => {
-    setHasOpenedDrawer(true);
-    setMobileOpen(true);
   };
 
   return (
@@ -110,20 +96,18 @@ export function SiteHeader() {
             type="button"
             aria-label="Open navigation menu"
             aria-expanded={mobileOpen}
-            onClick={handleOpenMobileMenu}
+            onClick={() => setMobileOpen(true)}
             className="inline-flex h-10 items-center gap-2 rounded-lg border border-border-subtle bg-white px-3 text-sm font-semibold text-navy-900 transition-colors hover:bg-surface-tint cursor-pointer"
           >
             <Menu className="h-4 w-4" aria-hidden="true" />
             <span>Menu</span>
           </button>
 
-          {hasOpenedDrawer ? (
-            <MobileNavDrawer
-              open={mobileOpen}
-              onOpenChange={setMobileOpen}
-              pathname={pathname}
-            />
-          ) : null}
+          <MobileNavDrawer
+            open={mobileOpen}
+            onOpenChange={setMobileOpen}
+            pathname={pathname}
+          />
         </div>
       </Container>
     </header>

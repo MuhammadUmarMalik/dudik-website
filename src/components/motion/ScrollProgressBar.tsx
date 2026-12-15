@@ -14,6 +14,11 @@ export function ScrollProgressBar() {
     ).matches;
     if (prefersReduced) return;
 
+    const supportsScrollTimeline = CSS.supports("animation-timeline", "scroll()");
+    if (supportsScrollTimeline) {
+      return;
+    }
+
     let rafId = 0;
 
     const update = () => {
@@ -43,8 +48,8 @@ export function ScrollProgressBar() {
     <div
       ref={barRef}
       aria-hidden="true"
+      className="scroll-progress-bar"
       style={{ transform: "scaleX(0)" }}
-      className="fixed inset-x-0 top-0 z-50 h-[2.5px] origin-left bg-gradient-to-r from-berry-600 via-teal-700 to-navy-900 pointer-events-none will-change-transform"
     />
   );
 }

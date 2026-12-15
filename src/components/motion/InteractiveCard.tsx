@@ -1,8 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { m, useReducedMotion } from "framer-motion";
-import { hoverTransition } from "@/lib/motion";
+import { useReducedMotion } from "@/components/motion/MotionProvider";
 import { cn } from "@/lib/utils";
 
 interface InteractiveCardProps {
@@ -18,18 +17,15 @@ export function InteractiveCard({
 }: InteractiveCardProps) {
   const prefersReduced = useReducedMotion();
 
+  const liftClass = lift <= -6 ? "hover-lift-lg" : lift <= -3 ? "hover-lift" : "hover-lift-sm";
+
   if (prefersReduced) {
-    return <div className={className}>{children}</div>;
+    return <div className={cn("h-full", className)}>{children}</div>;
   }
 
   return (
-    <m.div
-      whileHover={{ y: lift }}
-      whileTap={{ scale: 0.995 }}
-      transition={hoverTransition}
-      className={cn("h-full", className)}
-    >
+    <div className={cn("h-full hover-lift", liftClass, className)}>
       {children}
-    </m.div>
+    </div>
   );
 }

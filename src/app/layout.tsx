@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { siteConfig } from "@/config/site";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -60,15 +59,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Skip to main content
         </a>
-        <MotionProvider>
-          <ScrollProgressBar />
-          <SiteHeader />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <MobileStickyBar />
-        </MotionProvider>
+        <ScrollProgressBar />
+        <SiteHeader />
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <SiteFooter />
+        <MobileStickyBar />
       </body>
     </html>
   );

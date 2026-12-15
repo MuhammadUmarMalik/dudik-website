@@ -4,9 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AnimatePresence, motion } from "framer-motion";
 import { AlertCircle, CheckCircle2, Loader2, Mail } from "lucide-react";
-import { MOTION_EASE } from "@/lib/motion";
 import {
   contactQuoteSchema,
   type ContactQuoteInput,
@@ -31,6 +29,24 @@ const INTEREST_LABELS: Record<string, string> = {
   "payroll-support": "Payroll Support",
   "1099-preparation": "1099 Preparation",
   "quickbooks-setup-training": "QuickBooks Online Setup and Training",
+};
+
+const statusVariants = {
+  sent: "animate-fade-up border-teal-700/25 bg-teal-100/70 text-navy-900",
+  unconfigured: "animate-fade-up border-amber-300 bg-amber-50 text-navy-900",
+  error: "animate-fade-up border-berry-600/30 bg-berry-50 text-berry-700",
+};
+
+const statusIcons = {
+  sent: CheckCircle2,
+  unconfigured: AlertCircle,
+  error: AlertCircle,
+};
+
+const statusLabels = {
+  sent: "Quote request sent",
+  unconfigured: "Email delivery is not configured yet",
+  error: "Something went wrong",
 };
 
 export function ContactQuoteForm({
@@ -103,6 +119,61 @@ export function ContactQuoteForm({
         .join("\n")
     );
     return `mailto:${fallbackEmail}?subject=${subject}&body=${body}`;
+  };
+
+  const renderStatus = () => {
+    if (!submitState) return null;
+
+    const variant = statusVariants[submitState.status as keyof typeof statusVariants];
+    const Icon = statusIcons[submitState.status as keyof typeof statusIcons];
+    const label = statusLabels[submitState.status as keyof typeof statusLabels];
+
+    if (submitState.status === "unconfigured") {
+      return (
+        <div
+          key="status-unconfigured"
+          className={cn("flex flex-col gap-3 rounded-xl p-4 text-sm", variant)}
+          role="status"
+          aria-live="polite"
+        >
+          <div className="flex items-start gap-2.5">
+            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+            <div>
+              <p className="font-semibold">{label}</p>
+              <p className="mt-1 text-xs leading-relaxed text-ink-muted">
+                {submitState.message}
+              </p>
+            </div>
+          </div>
+          <div>
+            <a
+              href={buildMailtoHref(submitState.fallbackEmail || siteConfig.email)}
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "inline-flex")}
+            >
+              <Mail className="h-4 w-4 text-teal-700" aria-hidden="true" />
+              <span>Open Email to {siteConfig.email}</span>
+            </a>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div
+        key={`status-${submitState.status}`}
+        className={cn("flex items-start gap-2.5 rounded-xl p-4 text-sm", variant)}
+        role={submitState.status === "sent" ? "status" : "alert"}
+        aria-live={submitState.status === "sent" ? "polite" : "assertive"}
+      >
+        <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+        <div>
+          <p className="font-semibold">{label}</p>
+          <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
+            {submitState.message}
+          </p>
+        </div>
+      </div>
+    );
   };
 
   return (
@@ -278,88 +349,7 @@ export function ContactQuoteForm({
         ) : null}
       </div>
 
-      <AnimatePresence mode="wait">
-        {submitState?.status === "sent" ? (
-          <motion.div
-            key="status-sent"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.3, ease: MOTION_EASE }}
-            role="status"
-            aria-live="polite"
-            className="flex items-start gap-3 rounded-xl border border-teal-700/25 bg-teal-100/70 p-4 text-sm text-navy-900"
-          >
-            <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-teal-700"
-              aria-hidden="true"
-            />
-            <div>
-              <p className="font-semibold">Quote request sent</p>
-              <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
-                {submitState.message}
-              </p>
-            </div>
-          </motion.div>
-        ) : null}
-
-        {submitState?.status === "unconfigured" ? (
-          <motion.div
-            key="status-unconfigured"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.3, ease: MOTION_EASE }}
-            role="status"
-            aria-live="polite"
-            className="flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-navy-900"
-          >
-            <div className="flex items-start gap-2.5">
-              <AlertCircle
-                className="mt-0.5 h-5 w-5 shrink-0 text-amber-700"
-                aria-hidden="true"
-              />
-              <div>
-                <p className="font-semibold">
-                  Email delivery is not configured yet
-                </p>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  {submitState.message}
-                </p>
-              </div>
-            </div>
-            <div>
-              <a
-                href={buildMailtoHref(
-                  submitState.fallbackEmail || siteConfig.email
-                )}
-                className={cn(
-                  buttonVariants({ variant: "outline", size: "sm" }),
-                  "inline-flex"
-                )}
-              >
-                <Mail className="h-4 w-4 text-teal-700" aria-hidden="true" />
-                <span>Open Email to {siteConfig.email}</span>
-              </a>
-            </div>
-          </motion.div>
-        ) : null}
-
-        {submitState?.status === "error" ? (
-          <motion.div
-            key="status-error"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.3, ease: MOTION_EASE }}
-            role="alert"
-            className="flex items-start gap-2.5 rounded-xl border border-berry-600/30 bg-berry-50 p-4 text-sm text-berry-700"
-          >
-            <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-            <p>{submitState.message}</p>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {renderStatus()}
 
       <div className="pt-1">
         <Button

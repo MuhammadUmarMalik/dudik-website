@@ -18,7 +18,6 @@
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
     "@hookform/resolvers": "^5.0.1",
-    "@radix-ui/react-dialog": "^1.1.7",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.12.1",

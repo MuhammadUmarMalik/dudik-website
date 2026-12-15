@@ -3,7 +3,6 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/layout/Container";
-import { FadeUp } from "@/components/motion/FadeUp";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -21,7 +20,7 @@ export default function NotFound() {
   return (
     <section className="py-20 sm:py-28">
       <Container>
-        <FadeUp immediate className="max-w-2xl">
+        <div className="max-w-2xl animate-fade-up">
           <p className="text-6xl font-extrabold tracking-tight text-teal-700 sm:text-7xl">
             404
           </p>
@@ -49,7 +48,7 @@ export default function NotFound() {
               </Link>
             ))}
           </div>
-        </FadeUp>
+        </div>
       </Container>
     </section>
   );

@@ -25,9 +25,9 @@ export function BlogCard({ post }: { post: BlogPost }) {
           <Image
             src={coverSrc}
             alt={post.coverLabel}
-            width={800}
-            height={480}
-            className="aspect-[5/3] w-full object-cover transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+            className="aspect-[5/3] object-cover transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
           />
         </Link>
 

@@ -93,10 +93,10 @@ export default async function BlogPostPage({
               <Image
                 src={coverSrc}
                 alt={post.coverLabel}
-                width={800}
-                height={480}
+                fill
                 priority
-                className="aspect-[16/9] w-full object-cover"
+                sizes="(max-width: 768px) 100vw, 800px"
+                className="aspect-[16/9] object-cover"
               />
             </div>
 
