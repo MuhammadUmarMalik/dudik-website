@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-canvas: #f8f9f5;
+  --color-surface: #ffffff;
+  --color-surface-tint: #f1f3ec;
+  --color-surface-muted: #e5e8e2;
+
+  --color-navy-950: #071d35;
+  --color-navy-900: #0a2644;
+  --color-navy-800: #123356;
+
+  --color-teal-700: #005776;
+  --color-teal-800: #00465f;
+  --color-teal-100: #e5f0f4;
+
+  --color-berry-600: #9e1357;
+  --color-berry-700: #830e47;
+  --color-berry-50: #fdf2f7;
+
+  --color-ink: #0d223a;
+  --color-ink-muted: #4b5c6e;
+  --color-border-subtle: #dce2e6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal-700);
+    outline-offset: 2px;
+  }
+}
+
+.cta-gradient-banner {
+  background: linear-gradient(125deg, #07203a 0%, #0a3451 48%, #005c7a 100%);
+}
+
+@keyframes snapshotFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-snapshot-float {
+    animation: snapshotFloat 5.5s ease-in-out infinite;
+  }
+}
