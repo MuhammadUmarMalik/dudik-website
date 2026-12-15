@@ -88,7 +88,15 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center gap-4">
+          {siteConfig.phoneHref && (
+            <a
+              href={siteConfig.phoneHref}
+              className="text-sm font-semibold text-ink hover:text-teal-700 transition-colors whitespace-nowrap"
+            >
+              {siteConfig.phoneDisplay}
+            </a>
+          )}
           <Link
             href="/contact"
             className={cn(buttonVariants({ variant: "primary", size: "md" }))}

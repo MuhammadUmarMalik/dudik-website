@@ -41,6 +41,9 @@ export default async function ContactPage({
           <FadeUp immediate delay={0.08} className="lg:col-span-7">
             <div className="rounded-2xl border border-border-subtle bg-white p-6 sm:p-8 shadow-[0_2px_12px_rgba(10,38,68,0.04)]">
               <ContactQuoteForm initialInterest={initialInterest} />
+              <p className="mt-4 text-sm text-center text-ink-muted">
+                We usually reply within one business day.
+              </p>
             </div>
           </FadeUp>
 
@@ -73,18 +76,12 @@ export default async function ContactPage({
                     Phone
                   </dt>
                   <dd className="mt-0.5">
-                    {siteConfig.phoneHref ? (
-                      <a
-                        href={siteConfig.phoneHref}
-                        className="font-medium text-white underline-offset-2 hover:underline"
-                      >
-                        {siteConfig.phoneDisplay}
-                      </a>
-                    ) : (
-                      <span className="text-white/90">
-                        To confirm (configurable via environment)
-                      </span>
-                    )}
+                    <a
+                      href={siteConfig.phoneHref}
+                      className="font-medium text-white underline-offset-2 hover:underline"
+                    >
+                      {siteConfig.phoneDisplay}
+                    </a>
                   </dd>
                 </div>
 
@@ -102,18 +99,14 @@ export default async function ContactPage({
                     LinkedIn
                   </dt>
                   <dd className="mt-0.5">
-                    {siteConfig.linkedinUrl ? (
-                      <a
-                        href={siteConfig.linkedinUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-medium text-white underline-offset-2 hover:underline"
-                      >
-                        Kim Dudik profile
-                      </a>
-                    ) : (
-                      <span className="text-white/90">Kim Dudik profile</span>
-                    )}
+                    <a
+                      href={siteConfig.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-white underline-offset-2 hover:underline"
+                    >
+                      Kim Dudik profile
+                    </a>
                   </dd>
                 </div>
               </dl>
@@ -123,9 +116,9 @@ export default async function ContactPage({
                   What happens next
                 </h3>
                 <ol className="mt-3 flex flex-col gap-2 text-sm text-white/95">
-                  <li>1. Kim reads your message</li>
-                  <li>2. Short consultation call</li>
-                  <li>3. Clear quote, no obligation</li>
+                  <li>1. Send the form.</li>
+                  <li>2. Kim reviews your details.</li>
+                  <li>3. You get a flat monthly quote with no obligation.</li>
                 </ol>
               </div>
 

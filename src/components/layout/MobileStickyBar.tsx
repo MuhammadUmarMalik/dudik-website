@@ -12,29 +12,16 @@ export function MobileStickyBar() {
       aria-label="Quick contact actions"
     >
       <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
-        {siteConfig.phoneHref ? (
-          <a
-            href={siteConfig.phoneHref}
-            className={cn(
-              buttonVariants({ variant: "outline", size: "card" }),
-              "w-full"
-            )}
-          >
-            <Phone className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            <span>Call</span>
-          </a>
-        ) : (
-          <Link
-            href="/contact#contact-details"
-            className={cn(
-              buttonVariants({ variant: "outline", size: "card" }),
-              "w-full"
-            )}
-          >
-            <Phone className="h-4 w-4 text-teal-700" aria-hidden="true" />
-            <span>Call</span>
-          </Link>
-        )}
+        <a
+          href={siteConfig.phoneHref!}
+          className={cn(
+            buttonVariants({ variant: "outline", size: "card" }),
+            "w-full"
+          )}
+        >
+          <Phone className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          <span>Call Now</span>
+        </a>
 
         <Link
           href="/contact"
@@ -43,7 +30,7 @@ export function MobileStickyBar() {
             "w-full"
           )}
         >
-          Free Quote
+          Get a Free Quote
         </Link>
       </div>
     </div>

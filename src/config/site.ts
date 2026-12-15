@@ -3,8 +3,8 @@ export interface NavItem {
   href: string;
 }
 
-const rawPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
-const rawLinkedIn = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "";
+// const rawPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+// const rawLinkedIn = process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() || "";
 const rawBookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL?.trim() || "";
 
 export const siteConfig = {
@@ -20,10 +20,10 @@ export const siteConfig = {
   ownerName: "Kim Dudik",
   url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://dudikbookkeepingsolutions.com",
   email: "info@dudikbookkeepingsolutions.com",
-  phone: rawPhone || null,
-  phoneDisplay: rawPhone || "Phone to confirm",
-  phoneHref: rawPhone ? `tel:${rawPhone.replace(/[^\d+]/g, "")}` : null,
-  linkedinUrl: rawLinkedIn || null,
+  phone: "+18138389520",
+  phoneDisplay: "813-838-9520",
+  phoneHref: "tel:+18138389520",
+  linkedinUrl: "https://www.linkedin.com/in/kim-dudik-339329a5/",
   bookingUrl: rawBookingUrl || null,
   navItems: [
     { label: "Home", href: "/" },
@@ -38,6 +38,7 @@ export const siteConfig = {
     { label: "Catch-Up and Clean-Up", href: "/services#catch-up-clean-up" },
     { label: "Payroll Support", href: "/services#payroll-support" },
     { label: "1099 Preparation", href: "/services#1099-preparation" },
+    { label: "QuickBooks Online Setup and Training", href: "/services#quickbooks-setup-training" },
   ] satisfies NavItem[],
   footerCompany: [
     { label: "About", href: "/about" },

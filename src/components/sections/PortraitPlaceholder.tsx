@@ -10,7 +10,7 @@ interface PortraitPlaceholderProps {
 export function PortraitPlaceholder({
   className,
   priority = false,
-  caption = "Kim Dudik — Approved portrait needed",
+  caption = "Kim Dudik, owner of Dudik Bookkeeping Solutions.",
 }: PortraitPlaceholderProps) {
   return (
     <div
@@ -20,7 +20,7 @@ export function PortraitPlaceholder({
       )}
     >
       <Image
-        src="/images/kim-portrait-placeholder.svg"
+        src="/kim.webp"
         alt={caption}
         width={720}
         height={820}

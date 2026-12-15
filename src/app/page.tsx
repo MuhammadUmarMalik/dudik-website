@@ -196,7 +196,7 @@ export default function HomePage() {
             />
           </FadeUp>
 
-          <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <StaggerGroup className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {homeServices.map((service) => {
               const Icon = serviceIcons[service.icon];
               return (
